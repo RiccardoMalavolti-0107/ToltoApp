@@ -21,11 +21,20 @@ foreach(var i in lista)
 {
     Console.WriteLine(i);//3.1 kesz? nem tudom mi a baja
 }
-List<Toltoallomas> Uzemel150pluszKW = new List<Toltoallomas>( lista.Where(x => x.Uzemel = true));
+List<Toltoallomas> Uzemel150pluszKW = new List<Toltoallomas>( lista.Where(x => x.Uzemel == true && x.TeljesitmenyKW >= 150));
 Console.WriteLine("////////////////////////////////////////////////////////");
 foreach(var i in Uzemel150pluszKW)
 {
-    Console.WriteLine(i);//3.2
+    Console.WriteLine(i);
 }
 
-List<Toltoallomas> ismedlodesNelkul = new List<Toltoallomas>(lista.Distinct(x => x.tipus));
+lista.Select(x => x.Tipus).Distinct().ToList().ForEach(x => Console.WriteLine(x));//3.2 kesz
+Console.WriteLine("////////////////////////////////////////////////////////");
+lista.Select(x => x.NapiToltesDb).OrderByDescending(x => x).Take(3).ToList().ForEach(x => Console.WriteLine(x));//3.3 kesz
+Console.WriteLine("////////////////////////////////////////////////////////");
+lista.Select(x => x.NapiToltesDb).Sum(x => x).ToString();
+lista.Select(x => x.ArFtKWh).Average(x => x).ToString();
+lista.Select(x => x.TeljesitmenyKW).Max(x => x).ToString();
+lista.Select(x => x.TeljesitmenyKW).Min(x => x).ToString();
+Console.WriteLine("////////////////////////////////////////////////////////");
+

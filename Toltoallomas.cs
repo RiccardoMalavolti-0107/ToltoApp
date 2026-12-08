@@ -1,33 +1,35 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace ToltoApp;
 
-namespace ToltoApp
+public class Toltoallomas
 {
-    internal class Toltoallomas
-    {
-        public string Azonosito;
-        public string Varos;
-        public string Tipus;
-        public int TeljesitmenyKW;
-        public int NapiToltesDb;
-        public int ArFtKWh;
-        public bool Uzemel;
+    public string Azonosito { get; set; }
+    public string Varos { get; set; }
+    public string Tipus { get; set; }
+    public int TeljesitmenyKW { get; set; }
+    public int NapiToltesDb { get; set; }
+    public int ArFtKWh { get; set; }
+    public bool Uzemel { get; set; }
 
-        public Toltoallomas(string azonosito, string varos, string tipus, int teljesitmenyKW, int napiToltesDb, int arFtKWh, bool uzemel) 
-        {
-            azonosito = Azonosito;
-            varos = Varos;
-            tipus = Tipus;
-            teljesitmenyKW = TeljesitmenyKW;
-            napiToltesDb = NapiToltesDb;
-            arFtKWh = ArFtKWh;
-            uzemel = uzemel;
-        }
-        public override string ToString()
-        {
-            return "" +
-                $"{Azonosito} - {Varos} ({Tipus}, {TeljesitmenyKW} kW) | Napi töltés: {NapiToltesDb} db | Ár: {ArFtKWh} Ft/kWh";
-        }
+    public Toltoallomas(
+        string azonosito,
+        string varos,
+        string tipus,
+        int teljesitmenyKW,
+        int napiToltesDb,
+        int arFtKWh,
+        bool uzemel)
+    {
+        Azonosito = azonosito;
+        Varos = varos;
+        Tipus = tipus;
+        TeljesitmenyKW = teljesitmenyKW;
+        NapiToltesDb = napiToltesDb;
+        ArFtKWh = arFtKWh;
+        Uzemel = uzemel;
+    }
+
+    public override string ToString()
+    {
+        return $"[{Azonosito}] - {Varos} ({Tipus}, {TeljesitmenyKW} kW) | Napi töltés: {NapiToltesDb} db | Ár: {ArFtKWh} Ft/kWh";
     }
 }
