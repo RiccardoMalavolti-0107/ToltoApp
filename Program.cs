@@ -1,1 +1,2 @@
-﻿Console.WriteLine("Hello, World!");
+﻿//1 kesz
+//2 kesz
